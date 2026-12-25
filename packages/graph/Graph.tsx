@@ -1,3 +1,4 @@
+import { Timeline } from "./Timeline";
 import { cachedVectors } from "../ai/vectors";
 import { chunks } from "../ai/retrieve";
 import type { Relationship } from "./network";
@@ -34,7 +35,7 @@ export default function MapView({ v }: { v: Vault }) {
     [filters, toggle] = useState(false),
     [fallback, fail] = useState(false),
     [hover, peek] = useState(""),
-    [ready, mark] = useState(false);
+    [rendered, mark] = useState<Vault["notes"]>();
   const all = useMemo(() => live(v.notes), [v.notes]);
   const byId = useMemo(() => new Map(all.map((n) => [n.id, n])), [all]);
   const [similarity, results] = useState<Relationship[]>([]),
@@ -142,7 +143,7 @@ export default function MapView({ v }: { v: Vault }) {
     };
   }, [all, network, settings]);
   useEffect(() => {
-    mark(false);
+    mark(undefined);
     peek("");
     if (!host.current || !notes.length || fallback) return;
     const target = host.current,
@@ -194,12 +195,31 @@ export default function MapView({ v }: { v: Vault }) {
           labelRenderedSizeThreshold: 1,
           defaultEdgeType: "arrow",
         }));
+        let focus = "";
+        graph.setSetting("nodeReducer", (id, attrs) =>
+          !focus || id === focus || g.areNeighbors(focus, id)
+            ? attrs
+            : { ...attrs, color: "#777987", label: "", size: attrs.size * 0.6 },
+        );
+        graph.setSetting("edgeReducer", (key, attrs) =>
+          !focus || g.hasExtremity(key, focus)
+            ? attrs
+            : { ...attrs, hidden: true },
+        );
         graph.on("doubleClickNode", ({ node, event }) => {
           event.preventSigmaDefault();
           change((d) => openDoc(d, node));
         });
-        graph.on("enterNode", ({ node }) => peek(node));
-        graph.on("leaveNode", () => peek(""));
+        graph.on("enterNode", ({ node }) => {
+          focus = node;
+          peek(node);
+          graph.refresh();
+        });
+        graph.on("leaveNode", () => {
+          focus = "";
+          peek("");
+          graph.refresh();
+        });
         let moving = "",
           start = { x: 0, y: 0 },
           drag = false;
@@ -214,6 +234,18 @@ export default function MapView({ v }: { v: Vault }) {
           drag = true;
           if (!graph.getCustomBBox()) graph.setCustomBBox(graph.getBBox());
           const { x, y } = graph.viewportToGraph(event);
+          const old = g.getNodeAttributes(moving);
+          const dx = x - old.x,
+            dy = y - old.y;
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            g.forEachNeighbor(moving, (id, a) => {
+              if (id !== moving && !v.pins?.[id] && !a.hidden)
+                g.mergeNodeAttributes(id, {
+                  x: a.x + dx * 0.28,
+                  y: a.y + dy * 0.28,
+                });
+            });
+          }
           g.mergeNodeAttributes(moving, { x, y });
           event.preventSigmaDefault();
           event.original.preventDefault();
@@ -229,7 +261,7 @@ export default function MapView({ v }: { v: Vault }) {
             (d.pins ??= {})[id] = { x, y };
           });
         }
-        mark(true);
+        mark(notes);
       } catch {
         fail(true);
       }
@@ -261,10 +293,13 @@ export default function MapView({ v }: { v: Vault }) {
     ctx.fillRect(0, 0, width, height);
     const g = graph.getGraph();
     const positions = new Map<string, { x: number; y: number }>();
-    g.forEachNode((id, a) =>
-      positions.set(id, graph.graphToViewport({ x: a.x, y: a.y })),
+    g.forEachNode(
+      (id, a) =>
+        !a.hidden &&
+        positions.set(id, graph.graphToViewport({ x: a.x, y: a.y })),
     );
     g.forEachEdge((_, attrs, s, t) => {
+      if (!positions.has(s) || !positions.has(t)) return;
       const a = positions.get(s)!,
         b = positions.get(t)!;
       ctx.strokeStyle = attrs.color;
@@ -275,6 +310,7 @@ export default function MapView({ v }: { v: Vault }) {
       ctx.stroke();
     });
     g.forEachNode((id, a) => {
+      if (a.hidden) return;
       const p = positions.get(id)!;
       ctx.beginPath();
       ctx.fillStyle = a.color;
@@ -293,6 +329,7 @@ export default function MapView({ v }: { v: Vault }) {
       {n.title}
     </option>
   ));
+  const ready = rendered === notes;
   const preview = byId.get(hover);
   return (
     <div className="graph">
@@ -498,6 +535,9 @@ export default function MapView({ v }: { v: Vault }) {
         </section>
       ) : (
         <div ref={host} className="grow relative" />
+      )}
+      {ready && renderer.current && notes.length > 1 && (
+        <Timeline graph={renderer.current} notes={notes} />
       )}
       {preview && (
         <div className="graph-preview">

@@ -972,3 +972,51 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.graph-playback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin: 10px auto;
+  width: min(850px, 96%);
+  flex-wrap: wrap;
+}
+.graph .graph-playback input[type="range"] {
+  flex: 1;
+  min-width: 100px;
+  width: auto;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.graph-playback select {
+  width: auto;
+  padding: 5px;
+}
+.graph-playback output {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.graph-playback small {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.graph-playback button:first-child {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 50%;
+}
+.graph-playback {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.graph > .grow.relative {
+  min-height: 0;
+  overflow: hidden;
+}

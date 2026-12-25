@@ -77,3 +77,29 @@ test("similarity graph reuses local vectors and makes no fresh provider request"
   await expect(p.getByTitle("Export graph PNG")).toBeEnabled();
   expect(calls).toBe(1);
 });
+test("play, pause, scrub and replay graph creation order", async ({
+  page: p,
+}) => {
+  const errors: string[] = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto("/");
+  await p.getByText("Explore the demo vault").click();
+  await p.getByText("Open workspace").click();
+  await p.locator("aside").getByText("Knowledge graph").click();
+  const slider = p.getByLabel("Graph timeline");
+  await p.getByTitle("Play timeline", { exact: true }).click();
+  await expect
+    .poll(async () => Number(await slider.inputValue()))
+    .toBeGreaterThan(3);
+  await p.getByTitle("Pause timeline").click();
+  await slider.fill("12");
+  await expect(p.locator(".graph-playback output")).toHaveText("12 / 30");
+  await p.screenshot({ path: "test-results/play.png" });
+  await p.getByLabel("Playback speed").selectOption("4");
+  await p.getByTitle("Replay timeline").click();
+  await expect(slider).toHaveValue("30");
+  await p.getByTitle("Graph filters").click();
+  await p.getByLabel("Relationship").selectOption("Wiki");
+  await expect(slider).toBeVisible();
+  expect(errors).toEqual([]);
+});
