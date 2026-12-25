@@ -6,7 +6,7 @@ import { Activity } from "./Activity";
 import { restoreFolder } from "../../../packages/core/folders";
 import { Tabs, SecondPane } from "./Tabs";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { Options, Extras, allowed } from "../../../packages/plugins";
+import { Options, Extras, allowed } from "../../../packages/plugins/index";
 import { DatabaseView } from "./Database";
 import { Reminders } from "./TaskDetails";
 import { Folders } from "./Folders";
