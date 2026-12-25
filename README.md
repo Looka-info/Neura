@@ -1,12 +1,25 @@
 # NEURA
 
-Your mind, made visible.
+[Open NEURA online](https://looka-info.github.io/Neura/)
 
 NEURA is an AGPL-3.0-only local-first Markdown workspace for web and desktop. This is a development preview. Keep independent backups of important work.
 
 ![AI Research Lab in the working application](docs/user-guide/canvas.png)
 
-## Start
+## Install with npm
+
+Requires Node.js 20 or newer. Install the browser app and run it locally.
+
+~~~sh
+npm install -g https://github.com/Looka-info/Neura/releases/download/v0.1.0/looka-info-neura-0.1.0.tgz
+neura
+~~~
+
+The launcher opens http://127.0.0.1:4173/ in your browser. Press Ctrl+C to stop. Use neura --no-open to start without opening a window. Use neura --port 4174 to change the port.
+
+Vaults belong to the browser profile and site address, including the port. Keep the same address to reopen your data. Export a vault backup before changing browsers, switching from the hosted site or clearing site data. This package serves the browser edition locally. Native filesystem integration requires the desktop edition.
+
+## Run from source
 
 Use Node 24 and pnpm 10.34.10. Run `corepack enable` if needed, or prefix each pnpm command with `corepack`. From the repository root run `pnpm install --frozen-lockfile` then `pnpm dev`. Open http://localhost:5173. Start the desktop app using pnpm dev:desktop with the prerequisites in [Development](docs/development/README.md).
 

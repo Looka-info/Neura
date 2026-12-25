@@ -1,0 +1,25 @@
+name: Publish NEURA to GitHub Packages
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@looka-info'
+      - name: Download release package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'looka-info-neura-*.tgz'
+      - name: Publish release package
+        run: npm publish ./looka-info-neura-*.tgz --registry=https://npm.pkg.github.com --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

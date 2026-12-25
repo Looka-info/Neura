@@ -1,0 +1,23 @@
+{
+  "name": "@looka-info/neura",
+  "version": "0.1.0",
+  "description": "Run the NEURA local-first notes, canvas and knowledge graph app in your browser.",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://looka-info.github.io/Neura/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Looka-info/Neura.git",
+    "directory": "distribution"
+  },
+  "bin": {
+    "neura": "./neura.mjs"
+  },
+  "files": [
+    "neura.mjs",
+    "dist",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
