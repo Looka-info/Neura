@@ -5,14 +5,12 @@ export function growth(graph: Sigma, notes: Note[]) {
   const g = graph.getGraph(),
     index = new Map(notes.map((n, i) => [n.id, i]));
   const original = notes.map((n) => ({ ...g.getNodeAttributes(n.id) }));
-  const edges = g
-    .edges()
-    .map((key) => ({
-      key,
-      a: index.get(g.source(key))!,
-      b: index.get(g.target(key))!,
-      attrs: { ...g.getEdgeAttributes(key) },
-    }));
+  const edges = g.edges().map((key) => ({
+    key,
+    a: index.get(g.source(key))!,
+    b: index.get(g.target(key))!,
+    attrs: { ...g.getEdgeAttributes(key) },
+  }));
   const extent = Math.sqrt(notes.length) * 1.4 + 2;
   const points = notes.map((n, i) => ({
     id: n.id,
