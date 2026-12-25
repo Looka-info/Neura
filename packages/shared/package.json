@@ -1,0 +1,5 @@
+{
+  "name": "@neura/shared",
+  "private": true,
+  "type": "module"
+}

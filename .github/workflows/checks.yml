@@ -1,0 +1,44 @@
+name: Workspace checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level high
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e && pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neura-web
+          path: apps/web/dist
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: rustup default stable
+      - run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+      - run: pnpm build:desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neura-${{ matrix.os }}
+          path: apps/desktop/src-tauri/target/release/bundle/
+          if-no-files-found: error

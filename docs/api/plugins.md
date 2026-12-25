@@ -1,0 +1,9 @@
+# Built-in extensions
+Register a reviewed example in packages/plugins/index.tsx using builtIn. The strict descriptor has id, name, version, minimum, author, description and permissions. The host checks allowed against the per-vault activation list. Only activeText, clock and typography exist. The host passes the current document text to the counter logic, renders a clock or sets a CSS class. Changing the descriptor requires a rebuild and a permission test. These components run as trusted application code.
+
+There is no arbitrary code loader. A future third-party API needs an isolated frame with network blocked, schema-validated messages, capability grants per operation and a kill switch. Workers alone do not guarantee isolation. Do not accept executable archives.
+## Declarative worker commands
+
+To try one, import docs/api/outline.json under Settings → Local extensions. Review the single permission, grant it, open a note and choose Extensions in the status bar. Restored backups disable extensions. No downloaded JavaScript runs. A fixed worker validates the message and runs one of the specified operations. The descriptor is limited to 32,000 bytes and the bridge limits text input to one million characters, output to 20,000 characters and time to five seconds.
+
+The strict schema lives in packages/plugins/contract.ts. IDs begin with local-, followed by lowercase ASCII letters, digits or hyphens. Include name, author, version, minimum (0.1.0), description, permissions and operation. Use outline or count with activeText, or template with template. Count requires a literal phrase. Template requires markdown, receives no document text and displays a preview before the host creates a note. Outline matches heading lines and does not parse code fences. There are no general filesystem, network or credential operations.

@@ -1,0 +1,5 @@
+{
+  "name": "@neura/plugins",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,2 @@
+# Contributing
+Read the development guide. Start with a small reproducible case in a disposable vault. Include tests for restart, privacy boundaries and data preservation where relevant. Run formatting, lint, typecheck, unit tests and relevant browser and Rust tests. Include screenshots for interface changes. Check licenses and update the lockfile and documentation. Contributions use AGPL-3.0-only.

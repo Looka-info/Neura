@@ -1,0 +1,1 @@
+{"id":"local-outline","name":"Heading list","version":"1.0.0","minimum":"0.1.0","author":"NEURA","description":"List Markdown heading lines from the current note","permissions":["activeText"],"operation":{"type":"outline"}}

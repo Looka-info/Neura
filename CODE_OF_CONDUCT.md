@@ -1,0 +1,2 @@
+# Community standards
+Welcome newcomers. Discuss the behavior of code respectfully. Harassment, threats, discrimination and sharing private information without permission are unacceptable. Report incidents privately to repository maintainers. Maintainers should handle reports confidentially, offer a fair review and may remove contributions or restrict access.

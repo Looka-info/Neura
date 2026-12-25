@@ -1,0 +1,11 @@
+﻿node_modules
+dist
+target
+.gen
+gen/schemas
+test-results
+playwright-report
+.env
+*.log
+*.local
+*.local.mjs

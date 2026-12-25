@@ -1,0 +1,7 @@
+﻿packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+overrides:
+  katex: 0.19.1

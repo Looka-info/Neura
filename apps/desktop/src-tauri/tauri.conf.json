@@ -1,0 +1,32 @@
+{
+  "productName": "NEURA",
+  "version": "0.1.0",
+  "identifier": "org.neura.workspace",
+  "build": {
+    "beforeDevCommand": "corepack pnpm -w dev",
+    "beforeBuildCommand": "corepack pnpm -w build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "NEURA",
+        "width": 1360,
+        "height": 900
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://localhost:11434 http://127.0.0.1:11434 https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ]
+  }
+}
