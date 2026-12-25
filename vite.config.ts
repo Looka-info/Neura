@@ -13,6 +13,26 @@ export default defineConfig({
       apply: "build",
       writeBundle() {
         const root = "apps/web/dist/";
+        if (process.env.NEURA_PAGES === "1") {
+          writeFileSync(
+            root + "app.webmanifest",
+            readFileSync(root + "app.webmanifest", "utf8").replace(
+              '"start_url":"./"',
+              '"start_url":"./app.html"',
+            ),
+          );
+          writeFileSync(root + "app.html", readFileSync(root + "index.html"));
+          writeFileSync(
+            root + "index.html",
+            readFileSync("apps/web/landing.html"),
+          );
+          writeFileSync(
+            root + "landing.woff2",
+            readFileSync(
+              "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+            ),
+          );
+        }
         const assets = readdirSync(root, {
           recursive: true,
           withFileTypes: true,

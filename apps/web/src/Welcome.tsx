@@ -40,7 +40,18 @@ export function Welcome({ back }: { back?: () => void }) {
   const [rows, set] = useState<{ id: string; name: string }[]>([]),
     [error, fail] = useState(""),
     [busy, wait] = useState(false),
-    [draft, setup] = useState<Vault>();
+    [draft, setup] = useState<Vault | undefined>(() => {
+      const mode = new URLSearchParams(window.location.search).get("start");
+      return mode === "demo"
+        ? demo()
+        : mode === "create"
+          ? vault("My vault")
+          : undefined;
+    });
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("start"))
+      history.replaceState(null, "", window.location.pathname);
+  }, []);
   useEffect(() => {
     storage
       .list()

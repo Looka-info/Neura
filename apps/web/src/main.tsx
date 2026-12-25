@@ -55,7 +55,13 @@ document.addEventListener("visibilitychange", () => {
 async function start() {
   try {
     const key = localStorage.getItem("neura-active");
-    if (key) mount(await storage.read(key));
+    if (
+      key &&
+      !["demo", "create"].includes(
+        new URLSearchParams(location.search).get("start") ?? "",
+      )
+    )
+      mount(await storage.read(key));
   } catch (e) {
     alert("Could not reopen your vault. " + String(e));
   }
