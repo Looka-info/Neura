@@ -1,5 +1,38 @@
 {
-  "name": "@neura/plugins",
-  "private": true,
-  "type": "module"
+  "description": "Plugin contract and execution helpers for NEURA, a local-first Markdown workspace.",
+  "exports": {
+    ".": {
+      "default": "./dist/contract.js",
+      "types": "./dist/contract.d.ts"
+    },
+    "./contract": {
+      "default": "./dist/contract.js",
+      "types": "./dist/contract.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "license": "AGPL-3.0-only",
+  "main": "./dist/contract.js",
+  "name": "@looka-info/plugins",
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
+  "private": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "directory": "packages/plugins",
+    "type": "git",
+    "url": "git+https://github.com/Looka-info/Neura.git"
+  },
+  "scripts": {
+    "build": "tsc contract.ts --ignoreConfig --declaration --module nodenext --moduleResolution nodenext --target es2022 --outDir dist --skipLibCheck"
+  },
+  "type": "module",
+  "types": "./dist/contract.d.ts",
+  "version": "0.1.0"
 }
