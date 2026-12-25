@@ -88,7 +88,7 @@ export function download(name: string, data: string | Blob) {
 export function Brand() {
   return (
     <strong className="brand">
-      <img src="/mark.svg" alt="" />
+      <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
       NEURA
     </strong>
   );

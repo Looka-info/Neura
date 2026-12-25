@@ -72,5 +72,5 @@ if (
   !("__TAURI_INTERNALS__" in window)
 )
   void navigator.serviceWorker
-    .register("/sw.js")
+    .register(import.meta.env.BASE_URL + "sw.js")
     .catch((e) => console.warn("Offline cache unavailable", e));

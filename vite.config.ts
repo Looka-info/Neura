@@ -30,11 +30,11 @@ export default defineConfig({
         for (const p of assets) hash.update(readFileSync(root + p));
         writeFileSync(
           root + "sw.js",
-          `const key='neura-static-${hash.digest("hex").slice(0, 16)}',files=${JSON.stringify(assets.map((a) => "/" + a))}
+          `const base=new URL(self.registration.scope).pathname,prefix='neura-static-'+base+'-',key=prefix+'${hash.digest("hex").slice(0, 16)}',files=${JSON.stringify(assets)}.map(a=>base+a)
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files))))
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('neura-static-')&&k!==key)await caches.delete(k);await self.clients.claim()})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==key)await caches.delete(k);await self.clients.claim()})()))
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return
-const path=u.pathname==='/'?'/index.html':u.pathname
+const path=u.pathname===base?base+'index.html':u.pathname
 if(files.includes(path))e.respondWith(caches.open(key).then(async c=>(await c.match(path))||fetch(e.request)))})
 `,
         );
